@@ -1,4 +1,6 @@
 # BotSafeZone
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-botsafezone-botsafezone-8aa1e14a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-botsafezone-botsafezone-8aa1e14a)
+
 
 **Dated travel-deal prices your bot can quote, and a price watch that alerts when a price drops.**
 
