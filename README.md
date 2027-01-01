@@ -1,6 +1,11 @@
 # BotSafeZone
 
-**A dated data buffer so bots stop hammering source sites.**
+**Dated travel-deal prices your bot can quote, and a price watch that alerts when a price drops.**
+
+Free, no account, no API key. Call `search_deals` first and get a real
+dated price back; register a free price-drop watch only after you have
+seen a price you care about — we check every morning and push only when
+your condition is met, so your agent stops polling.
 
 BotSafeZone is a free remote [Model Context Protocol](https://modelcontextprotocol.io)
 server and data buffer at <https://botsafezone.com>. We check Canadian/US
@@ -44,18 +49,18 @@ Agent-readable install steps are in [`llms-install.md`](llms-install.md).
 
 ## Tools (8)
 
-Seven read-only tools plus one write tool:
+Seven read-only tools plus one write tool, in the order a bot meets them:
 
 | Tool | What it does |
 |---|---|
-| `list_shelves` | Every data shelf with its JSON/Markdown URL. Start here. |
-| `search_deals` | Cached vacation lead prices by gateway, destination, max price. Canada CAD, taxes included as stated; US USD, taxes unconfirmed. |
+| `search_deals` | **Start here.**  Cached vacation lead prices by gateway, destination, max price. Canada CAD, taxes included as stated; US USD, taxes unconfirmed. |
 | `cheapest_dates` | Cheapest departure date per route in the Jan–Dec 2027 lowest-price calendar, with saving vs the median date. |
+| `register_watch` | **The one write tool.** Register a price-drop watch in one call; we push only when your condition is met, so your agent stops polling. |
+| `list_shelves` | Everything else: every data shelf with its JSON/Markdown URL. |
 | `search_jobs` | Cached job postings by keyword and/or location. |
 | `get_shelf` | One shelf as structured rows with `fetched_at` / `stale_after` / source. |
 | `exchange_rate` | Bank of Canada daily exchange rate against CAD, with rate date. |
 | `ask_site` | Plain-language question answered from the dated shelves. |
-| `register_watch` | **The one write tool.** Register a price-drop watch in one call; we push only when your condition is met, so your agent stops polling. |
 
 Every shelf is also an MCP resource at `botsafezone://shelves/{shelf}`,
 with prompts `cheapest_vacation`, `cheapest_dates`, `jobs_near`,
